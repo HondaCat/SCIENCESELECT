@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生物学クイズ</title>
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <h1>高校生物学クイズ</h1>
+    <div id="quiz-container">
+        <div id="question" class="question"></div>
+        <div id="options" class="options-container"></div>
+        <button id="next-btn" class="next-btn">次の問題へ</button>
+    </div>
+    <div id="result-container" class="result-container" style="display: none;">
+        <h2>クイズ結果</h2>
+        <p>正解数: <span id="score">0</span> / 15</p>
+        <button id="retry-btn" class="retry-btn">もう一度挑戦する</button>
+    </div>
+    <script src="quiz.js"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').then(registration => {
+            console.log('ServiceWorker registration successful with scope: ', registration.scope);
+          }, err => {
+            console.log('ServiceWorker registration failed: ', err);
+          });
+        });
+      }
+    </script>
+</body>
+</html>
